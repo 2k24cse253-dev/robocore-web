@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation &amp; Tracking — ROBOCORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] relative flex flex-col bg-surface cyber-grid-bg overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY GLASS NAVBAR (Shared Shell) -->
+    <header class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-xl border-b border-outline shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)]">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+
+        <a href="../robocore-storefront/RobocoreStorefront.html" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-9 h-9 rounded bg-primary-container border border-primary/50 flex items-center justify-center shadow-[0_0_14px_rgba(0,240,255,0.22)]">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">precision_manufacturing</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-on-surface group-hover:text-primary transition-colors duration-state-change">ROBOCORE</span>
+        </a>
+
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex-1 max-w-md hidden md:flex items-center bg-surface-container/90 border border-outline rounded focus-within:border-primary focus-within:shadow-[0_0_16px_rgba(0,240,255,0.18)] transition-colors duration-state-change">
+          <input type="search" aria-label="Search robotics components" placeholder="Search Arduino, ESP32, LiDAR, servos..." class="w-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant font-body text-body-md py-2 pl-3.5 pr-10 focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="absolute right-2.5 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <nav aria-label="Primary categories" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Microcontrollers</span>
+          </a>
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Sensors</span>
+          </a>
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Motors &amp; Actuators</span>
+          </a>
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Chassis &amp; Kits</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+          </button>
+
+          <a href="../robocore-storefront/RobocoreStorefront.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md h-10 rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-mono text-label-md tabular-nums">0</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Confirmation Header Card -->
+      <section class="p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-primary/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_32px_rgba(0,240,255,0.12)] flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-success/15 border border-success/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-success text-[26px]" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/40 font-mono text-label-md text-on-primary-container">ORDER #RC-2026-88412</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success/15 border border-success/30 font-mono text-label-md text-success">ESD-SAFE EXPRESS</span>
+            </div>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">Hardware Dispatch Confirmed</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Estimated arrival: <span class="text-on-surface font-mono">Tomorrow, Dec 18 by 18:00 IST</span> • Tax invoice &amp; datasheets sent to your inbox.
+            </p>
+          </div>
+        </div>
+
+        <a href="../robocore-storefront/RobocoreStorefront.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(0,240,255,0.3)] hover:brightness-110 transition-transform active:scale-[0.98] shrink-0">
+          <span data-design-text-token="label-lg">Continue Exploring</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- 4-Step Live Dispatch Timeline -->
+      <section class="p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Shipment Telemetry</h2>
+          <span class="font-mono text-label-md text-primary">AWB: BD-90481726-IN</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded bg-primary-container/50 border border-primary/50 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">verified</span>
+              <span class="font-mono text-label-md text-primary">20:42 IST</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface">Order Verified</h3>
+            <p class="font-body text-body-md text-on-surface-variant">UPI payment cleared &amp; stock allocated.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-primary-container/30 border border-primary/40 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">inventory_2</span>
+              <span class="font-mono text-label-md text-primary">IN PROGRESS</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface">ESD Packaging</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Anti-static shielding &amp; bench QC check.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">local_shipping</span>
+              <span class="font-mono text-label-md text-on-surface-variant">PENDING</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface-variant">Air Transit</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Bluedart Express hub dispatch.</p>
+          </div>
+
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">home_pin</span>
+              <span class="font-mono text-label-md text-on-surface-variant">TOMORROW</span>
+            </div>
+            <h3 class="font-title text-title-md text-on-surface-variant">Delivered</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">Handover at IIT Bombay Robotics Lab.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split Details: Ordered Items + Billing & Delivery -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left: Ordered Hardware Items -->
+        <div class="lg:col-span-7 p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ordered Hardware (<span id="order-count">0</span>)</h2>
+
+          <ul id="order-items-list" class="flex flex-col gap-gutter-md">
+            <li class="p-4 rounded bg-surface-container-low border border-outline-variant text-center">
+              <p class="font-body text-body-md text-on-surface-variant">Loading order…</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Delivery, GSTIN & Payment Summary -->
+        <div class="lg:col-span-5 p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dispatch &amp; GST Summary</h2>
+
+          <div class="p-3.5 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-md text-on-surface-variant">SHIPPING TO</span>
+            <span class="font-body text-body-md text-on-surface">IIT Bombay Robotics Lab, Powai, Mumbai 400076</span>
+            <span class="font-mono text-label-md text-primary">GSTIN: 27AABCU9603R1ZM</span>
+          </div>
+
+          <div class="p-3.5 rounded bg-surface-container-low border border-outline-variant flex items-center justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-on-surface-variant">PAYMENT</span>
+              <span class="font-body text-body-md text-on-surface">UPI / QR Instant</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">PAID</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+              <span>Subtotal (incl. 18% GST)</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums"><span id="order-subtotal">₹0</span></span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+              <span>ESD-Safe Express Shipping</span>
+              <span class="font-mono text-label-md text-success">FREE</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span class="font-label text-label-lg text-on-surface">Total Paid</span>
+              <span id="order-total" class="font-mono text-mono-lg text-primary tabular-nums">₹0</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- MINIMAL DARK FOOTER (Shared Shell) -->
+    <footer class="border-t border-outline bg-surface-container-low/95">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">precision_manufacturing</span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">ROBOCORE</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Precision robotics hardware &amp; embedded telemetry.</p>
+        </div>
+
+        <form class="flex flex-wrap items-center gap-gutter-sm w-full lg:w-auto">
+          <input type="email" required aria-label="Engineering dispatch email" placeholder="engineer@robocore.io" class="w-full sm:w-64 bg-surface-container border border-outline rounded px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:brightness-110 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Subscribe</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../esp32-product-detail/Esp32ProductDetail.html" class="inline-flex items-center gap-1.5 font-mono text-label-md text-primary hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-md">Datasheet Docs</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#top" aria-label="ROBOCORE GitHub" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            </a>
+            <a href="#top" aria-label="ROBOCORE Hardware Forum" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+
+
+<!-- ROBO3D-LOADED -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/robocore-cart.js"></script>
+<script src="../assets/robocore3d.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.RCart) return;
+    var list = document.getElementById('order-items-list');
+    var h2s = document.querySelectorAll('h2');
+    var heading = null;
+    for (var i = 0; i < h2s.length; i++) {
+      if ((h2s[i].textContent || '').indexOf('Ordered Hardware') === 0) { heading = h2s[i]; break; }
+    }
+    var countEl = document.getElementById('order-count');
+    var order = RCart.lastOrder();
+    var items = (order && order.items) || [];
+    if (countEl) countEl.textContent = String(items.length);
+    else if (heading) heading.textContent = 'Ordered Hardware (' + items.length + ')';
+    RCart.renderOrder(list, null, [
+      document.getElementById('order-subtotal'),
+      document.getElementById('order-total')
+    ]);
+    RCart.syncBadges();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+})();
+</script>
+</body>
+</html>

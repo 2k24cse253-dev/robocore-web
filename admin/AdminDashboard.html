@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ROBOCORE Admin — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090E;
+    --surface: #0E1219;
+    --surface-container: #141A24;
+    --surface-high: #1A2230;
+    --outline: #263041;
+    --primary: #00F0FF;
+    --on-surface: #E8EDF5;
+    --on-surface-variant: #8A94A6;
+    --success: #3DFF9A;
+    --warning: #FFB84D;
+    --danger: #FF5C7A;
+    --secondary: #A78BFA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--on-surface);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .app { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--outline);
+    display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 20px 18px; border-bottom: 1px solid var(--outline);
+  }
+  .brand .logo {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(0,240,255,0.12); border: 1px solid rgba(0,240,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary); font-size: 18px;
+    box-shadow: 0 0 14px rgba(0,240,255,0.25);
+  }
+  .brand .name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; }
+  .brand .name span { color: var(--primary); }
+  .brand .role {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    color: var(--warning); letter-spacing: 2px; text-transform: uppercase;
+  }
+  .nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .nav-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--on-surface-variant); letter-spacing: 2px;
+    text-transform: uppercase; padding: 14px 10px 6px;
+  }
+  .nav button {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 10px 12px; border: none; border-radius: 8px;
+    background: transparent; color: var(--on-surface-variant);
+    font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; text-align: left; transition: all .15s ease;
+  }
+  .nav button:hover { background: var(--surface-container); color: var(--on-surface); }
+  .nav button.active {
+    background: rgba(0,240,255,0.1); color: var(--primary);
+    border: 1px solid rgba(0,240,255,0.3);
+  }
+  .nav button .ico { font-size: 16px; width: 20px; text-align: center; }
+  .nav .badge {
+    margin-left: auto; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(255,92,122,0.15); color: var(--danger); border: 1px solid rgba(255,92,122,0.35);
+  }
+  .sidebar-foot {
+    padding: 14px 16px; border-top: 1px solid var(--outline);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--on-surface-variant);
+  }
+  .sidebar-foot a { color: var(--primary); text-decoration: none; }
+  .sidebar-foot a:hover { text-decoration: underline; }
+
+  /* Main */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 28px; border-bottom: 1px solid var(--outline);
+    background: rgba(14,18,25,0.85); backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .topbar h1 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; }
+  .topbar h1 span { color: var(--primary); }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .search {
+    background: var(--surface-container); border: 1px solid var(--outline);
+    border-radius: 8px; padding: 8px 14px; color: var(--on-surface);
+    font-size: 13px; width: 220px; outline: none;
+  }
+  .search:focus { border-color: var(--primary); }
+  .admin-chip {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--surface-container); border: 1px solid var(--outline);
+    font-size: 12px; font-weight: 500;
+  }
+  .admin-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+  .content { padding: 28px; display: none; }
+  .content.active { display: block; }
+
+  /* Cards / stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat {
+    background: var(--surface-container); border: 1px solid var(--outline);
+    border-radius: 12px; padding: 18px 20px; position: relative; overflow: hidden;
+  }
+  .stat::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+  }
+  .stat .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--on-surface-variant); letter-spacing: 1.5px; text-transform: uppercase; }
+  .stat .value { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; margin-top: 6px; }
+  .stat .value.cyan { color: var(--primary); }
+  .stat .value.green { color: var(--success); }
+  .stat .value.amber { color: var(--warning); }
+  .stat .value.violet { color: var(--secondary); }
+  .stat .delta { font-size: 12px; margin-top: 6px; color: var(--success); }
+  .stat .delta.down { color: var(--danger); }
+
+  .panel {
+    background: var(--surface-container); border: 1px solid var(--outline);
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; gap: 12px; flex-wrap: wrap;
+  }
+  .panel-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; }
+  .panel-head h2 span { color: var(--primary); }
+
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  @media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--on-surface-variant); letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 10px 12px; border-bottom: 1px solid var(--outline);
+  }
+  td { padding: 12px; border-bottom: 1px solid rgba(38,48,65,0.6); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,240,255,0.03); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .pill {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    padding: 3px 9px; border-radius: 999px; letter-spacing: 0.5px;
+  }
+  .pill.ok { background: rgba(61,255,154,0.1); color: var(--success); border: 1px solid rgba(61,255,154,0.3); }
+  .pill.warn { background: rgba(255,184,77,0.1); color: var(--warning); border: 1px solid rgba(255,184,77,0.3); }
+  .pill.bad { background: rgba(255,92,122,0.1); color: var(--danger); border: 1px solid rgba(255,92,122,0.3); }
+  .pill.info { background: rgba(0,240,255,0.08); color: var(--primary); border: 1px solid rgba(0,240,255,0.3); }
+  .pill.mute { background: rgba(138,148,166,0.1); color: var(--on-surface-variant); border: 1px solid rgba(138,148,166,0.3); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 8px; border: 1px solid var(--outline);
+    background: var(--surface-high); color: var(--on-surface);
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s;
+    text-decoration: none;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.primary {
+    background: var(--primary); color: #041018; border-color: var(--primary);
+    box-shadow: 0 0 18px rgba(0,240,255,0.3);
+  }
+  .btn.primary:hover { filter: brightness(1.1); color: #041018; }
+  .btn.sm { padding: 5px 10px; font-size: 11px; }
+  .btn.danger { border-color: rgba(255,92,122,0.4); color: var(--danger); }
+  .btn.danger:hover { background: rgba(255,92,122,0.12); border-color: var(--danger); color: var(--danger); }
+
+  /* Product thumb */
+  .prod { display: flex; align-items: center; gap: 10px; }
+  .prod img, .prod .ph {
+    width: 40px; height: 40px; border-radius: 8px; object-fit: cover;
+    background: var(--surface-high); border: 1px solid var(--outline);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .prod .meta strong { display: block; font-size: 13px; font-weight: 600; }
+  .prod .meta span { font-size: 11px; color: var(--on-surface-variant); font-family: 'JetBrains Mono', monospace; }
+
+  /* Bar chart (CSS) */
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 140px; padding-top: 8px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar {
+    width: 100%; max-width: 36px; border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, var(--primary), rgba(0,240,255,0.25));
+    min-height: 4px; transition: height .4s ease;
+    position: relative;
+  }
+  .bar:hover { filter: brightness(1.2); }
+  .bar-col span { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--on-surface-variant); }
+
+  /* Stock bars */
+  .stock-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 13px; }
+  .stock-row .nm { width: 140px; flex-shrink: 0; font-weight: 500; }
+  .stock-row .track { flex: 1; height: 8px; background: var(--surface-high); border-radius: 999px; overflow: hidden; }
+  .stock-row .fill { height: 100%; border-radius: 999px; }
+  .stock-row .fill.hi { background: linear-gradient(90deg, var(--success), #00e676); }
+  .stock-row .fill.mid { background: linear-gradient(90deg, var(--warning), #ff9800); }
+  .stock-row .fill.lo { background: linear-gradient(90deg, var(--danger), #ff1744); }
+  .stock-row .qty { width: 56px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--on-surface-variant); }
+
+  /* Screens gallery (moved from customer index) */
+  .screens-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.screen-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface-high); border: 1px solid var(--outline);
+    border-radius: 12px; padding: 18px; transition: all .2s ease;
+    position: relative; overflow: hidden;
+  }
+  a.screen-card:hover {
+    border-color: var(--primary); transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 24px rgba(0,240,255,0.12);
+  }
+  a.screen-card::after {
+    content: '→'; position: absolute; top: 14px; right: 16px;
+    color: var(--primary); opacity: 0; transition: opacity .2s, transform .2s;
+    transform: translateX(-6px); font-size: 16px;
+  }
+  a.screen-card:hover::after { opacity: 1; transform: translateX(0); }
+  .screen-card .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--primary); letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .screen-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; margin-bottom: 6px; }
+  .screen-card p { color: var(--on-surface-variant); font-size: 12px; line-height: 1.5; }
+  .screen-card .tag {
+    display: inline-block; margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(0,240,255,0.08); border: 1px solid rgba(0,240,255,0.3);
+    color: var(--primary);
+  }
+  .screen-card .tag.mob { background: rgba(255,59,48,0.08); border-color: rgba(255,59,48,0.35); color: #FF6B60; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--primary); letter-spacing: 3px; text-transform: uppercase;
+    margin: 8px 0 14px;
+  }
+
+  .empty-note { color: var(--on-surface-variant); font-size: 13px; padding: 12px 0; }
+  .hidden { display: none !important; }
+
+  /* Modal */
+  .modal-back {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(4,6,10,0.75); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-back.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 14px; width: 100%; max-width: 440px; padding: 24px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  }
+  .modal h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 4px; }
+  .modal p { color: var(--on-surface-variant); font-size: 13px; margin-bottom: 18px; }
+  .modal label { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 6px; color: var(--on-surface-variant); }
+  .modal input, .modal select {
+    width: 100%; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--outline); background: var(--surface-container);
+    color: var(--on-surface); font-size: 13px; outline: none;
+  }
+  .modal input:focus, .modal select:focus { border-color: var(--primary); }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: var(--surface-high); border: 1px solid var(--primary);
+    color: var(--on-surface); padding: 12px 18px; border-radius: 10px;
+    font-size: 13px; box-shadow: 0 0 24px rgba(0,240,255,0.2);
+    opacity: 0; transform: translateY(12px); transition: all .3s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 800px) {
+    .sidebar { display: none; }
+    .content { padding: 16px; }
+    .topbar { padding: 12px 16px; }
+    .search { width: 120px; }
+  }
+</style>
+</head>
+<body>
+<!-- ADMIN PASSWORD GATE -->
+<div id="rc-admin-gate" role="dialog" aria-modal="true" aria-labelledby="rc-gate-title" style="
+  position:fixed;inset:0;z-index:9999;background:#07090E;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  background-image:linear-gradient(rgba(0,240,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.04) 1px,transparent 1px);
+  background-size:48px 48px;">
+  <div style="width:100%;max-width:400px;background:#0E1219;border:1px solid #263041;border-radius:14px;padding:28px;box-shadow:0 24px 64px rgba(0,0,0,0.65)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,240,255,0.12);border:1px solid rgba(0,240,255,0.4);display:flex;align-items:center;justify-content:center;color:#00F0FF">⚙</div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px">ROBO<span style="color:#00F0FF">CORE</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#FFB84D;letter-spacing:2px;text-transform:uppercase">Admin Console</div>
+      </div>
+    </div>
+    <h2 id="rc-gate-title" style="font-family:'Space Grotesk',sans-serif;font-size:20px;margin:16px 0 4px">Password required</h2>
+    <p style="color:#8A94A6;font-size:13px;margin-bottom:16px">This dashboard is staff-only. Customers use the <a href="../robocore-storefront/RobocoreStorefront.html" style="color:#00F0FF">storefront</a>.</p>
+    <label for="rc-admin-pass" style="display:block;font-size:12px;font-weight:600;margin:12px 0 6px;color:#8A94A6">Password</label>
+    <input id="rc-admin-pass" type="password" autocomplete="current-password" placeholder="Enter admin password" style="width:100%;padding:11px 12px;border-radius:8px;border:1px solid #263041;background:#141A24;color:#E8EDF5;font-size:14px;outline:none;box-sizing:border-box">
+    <p id="rc-gate-err" style="color:#FF5C7A;font-size:12px;margin-top:8px;display:none">Incorrect password. Try again.</p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <a href="../index.html" style="flex:1;text-align:center;padding:10px;border-radius:8px;border:1px solid #263041;color:#8A94A6;font-size:13px;text-decoration:none">Back to site</a>
+      <button type="button" id="rc-gate-submit" style="flex:1;padding:10px;border-radius:8px;border:none;background:#00F0FF;color:#041018;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 0 18px rgba(0,240,255,0.3)">Unlock</button>
+    </div>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8A94A6;margin-top:14px;text-align:center">Default: saran</p>
+  </div>
+</div>
+<script>
+(function () {
+  var PASS = 'saran';
+  var KEY = 'rc_admin_authed';
+  var gate = document.getElementById('rc-admin-gate');
+  var app = document.querySelector('.app');
+  function unlock() {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    if (gate) gate.style.display = 'none';
+    if (app) app.style.filter = '';
+    var pass = document.getElementById('rc-admin-pass');
+    if (pass) pass.value = '';
+  }
+  function lock() {
+    if (gate) gate.style.display = 'flex';
+    if (app) app.style.filter = 'blur(6px) brightness(0.5)';
+    var pass = document.getElementById('rc-admin-pass');
+    if (pass) setTimeout(function () { pass.focus(); }, 50);
+  }
+  var ok = false;
+  try { ok = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (ok) { if (gate) gate.style.display = 'none'; }
+  else lock();
+
+  function submit() {
+    var input = document.getElementById('rc-admin-pass');
+    var err = document.getElementById('rc-gate-err');
+    var val = input ? input.value : '';
+    if (val === PASS) { unlock(); if (err) err.style.display = 'none'; }
+    else {
+      if (err) err.style.display = 'block';
+      if (input) { input.value = ''; input.focus(); }
+    }
+  }
+  var btn = document.getElementById('rc-gate-submit');
+  if (btn) btn.addEventListener('click', submit);
+  var input = document.getElementById('rc-admin-pass');
+  if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+
+  // lock when tab hidden long? skip — keep session until close
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>
+<div class="app">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">⚙</div>
+      <div>
+        <div class="name">ROBO<span>CORE</span></div>
+        <div class="role">Admin Console</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Admin navigation">
+      <div class="nav-label">Management</div>
+      <button type="button" class="active" data-tab="overview"><span class="ico">◈</span> Overview</button>
+      <button type="button" data-tab="products"><span class="ico">▣</span> Products</button>
+      <button type="button" data-tab="orders"><span class="ico">☰</span> Orders <span class="badge">4</span></button>
+      <button type="button" data-tab="inventory"><span class="ico">▤</span> Inventory</button>
+      <div class="nav-label">Store</div>
+      <button type="button" data-tab="screens"><span class="ico">▦</span> Screen Gallery</button>
+      <button type="button" data-tab="links"><span class="ico">⇄</span> Quick Links</button>
+    </nav>
+    <div class="sidebar-foot">
+      CUSTOMERS → <a href="../robocore-storefront/RobocoreStorefront.html">Storefront</a><br>
+      v1.0 · Project 8269460458294733083
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <div class="main">
+    <header class="topbar">
+      <h1 id="page-title">Admin <span>Overview</span></h1>
+      <div class="topbar-right">
+        <input type="search" class="search" placeholder="Search orders, SKUs…" aria-label="Admin search" id="admin-search">
+        <div class="admin-chip"><span class="dot"></span> Admin · Live</div>
+      </div>
+    </header>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="content active" id="tab-overview">
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Revenue (30d)</div>
+          <div class="value cyan">₹4.82L</div>
+          <div class="delta">▲ 18.4% vs last month</div>
+        </div>
+        <div class="stat">
+          <div class="label">Orders</div>
+          <div class="value green">326</div>
+          <div class="delta">▲ 12.1% vs last month</div>
+        </div>
+        <div class="stat">
+          <div class="label">Pending Ship</div>
+          <div class="value amber">14</div>
+          <div class="delta down">4 overdue &gt; 24h</div>
+        </div>
+        <div class="stat">
+          <div class="label">Active SKUs</div>
+          <div class="value violet">137</div>
+          <div class="delta">▲ 6 new this week</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Weekly <span>Revenue</span></h2>
+            <span class="mono" style="color:var(--on-surface-variant);font-size:11px;">₹ LAKHS</span>
+          </div>
+          <div class="bars" aria-label="Weekly revenue bar chart">
+            <div class="bar-col"><div class="bar" style="height:42%" title="Mon ₹0.62L"></div><span>MON</span></div>
+            <div class="bar-col"><div class="bar" style="height:58%" title="Tue ₹0.84L"></div><span>TUE</span></div>
+            <div class="bar-col"><div class="bar" style="height:47%" title="Wed ₹0.69L"></div><span>WED</span></div>
+            <div class="bar-col"><div class="bar" style="height:75%" title="Thu ₹1.10L"></div><span>THU</span></div>
+            <div class="bar-col"><div class="bar" style="height:92%" title="Fri ₹1.34L"></div><span>FRI</span></div>
+            <div class="bar-col"><div class="bar" style="height:68%" title="Sat ₹0.99L"></div><span>SAT</span></div>
+            <div class="bar-col"><div class="bar" style="height:53%" title="Sun ₹0.78L"></div><span>SUN</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Stock <span>Health</span></h2></div>
+          <div class="stock-row"><span class="nm">ESP32-WROOM-32</span><div class="track"><div class="fill hi" style="width:82%"></div></div><span class="qty">142</span></div>
+          <div class="stock-row"><span class="nm">Arduino UNO R4</span><div class="track"><div class="fill hi" style="width:64%"></div></div><span class="qty">58</span></div>
+          <div class="stock-row"><span class="nm">25kg Servo</span><div class="track"><div class="fill mid" style="width:34%"></div></div><span class="qty">21</span></div>
+          <div class="stock-row"><span class="nm">I2C LCD 16×2</span><div class="track"><div class="fill mid" style="width:28%"></div></div><span class="qty">17</span></div>
+          <div class="stock-row"><span class="nm">Piezo Buzzer</span><div class="track"><div class="fill lo" style="width:9%"></div></div><span class="qty">4</span></div>
+          <div class="stock-row"><span class="nm">IR Sensor Pair</span><div class="track"><div class="fill lo" style="width:6%"></div></div><span class="qty">2</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent <span>Orders</span></h2>
+          <button type="button" class="btn sm" data-goto="orders">View all</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="overview-orders">
+              <tr>
+                <td class="mono">#RC-2026-88412</td>
+                <td>IIT Bombay Robotics Lab</td>
+                <td class="mono">3</td>
+                <td class="mono">₹1,409</td>
+                <td><span class="pill info">PACKING</span></td>
+                <td><button type="button" class="btn sm" data-goto="orders">Open</button></td>
+              </tr>
+              <tr>
+                <td class="mono">#RC-2026-88411</td>
+                <td>Priya Mehta</td>
+                <td class="mono">1</td>
+                <td class="mono">₹271</td>
+                <td><span class="pill ok">SHIPPED</span></td>
+                <td><button type="button" class="btn sm" data-goto="orders">Open</button></td>
+              </tr>
+              <tr>
+                <td class="mono">#RC-2026-88410</td>
+                <td>AutoBots Chennai</td>
+                <td class="mono">12</td>
+                <td class="mono">₹11,268</td>
+                <td><span class="pill warn">PROCESSING</span></td>
+                <td><button type="button" class="btn sm" data-goto="orders">Open</button></td>
+              </tr>
+              <tr>
+                <td class="mono">#RC-2026-88409</td>
+                <td>Dr. K. Nair</td>
+                <td class="mono">2</td>
+                <td class="mono">₹1,138</td>
+                <td><span class="pill ok">DELIVERED</span></td>
+                <td><button type="button" class="btn sm" data-goto="orders">Open</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="content" id="tab-products">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Catalog <span>Products</span></h2>
+          <button type="button" class="btn primary" id="btn-add-product">+ Add Product</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="products-body">
+              <tr data-sku="RC-MCU-ESP32W">
+                <td>
+                  <div class="prod">
+                    <img src="../assets/img/esp32-front.jpg" alt="" data-r3d="1">
+                    <div class="meta"><strong>ESP32-WROOM-32 Dev Board</strong><span>Microcontrollers</span></div>
+                  </div>
+                </td>
+                <td class="mono">RC-MCU-ESP32W</td>
+                <td class="mono">₹271</td>
+                <td class="mono">142</td>
+                <td><span class="pill ok">ACTIVE</span></td>
+                <td>
+                  <button type="button" class="btn sm" data-edit="ESP32-WROOM-32 Dev Board">Edit</button>
+                  <button type="button" class="btn sm danger" data-del="ESP32-WROOM-32 Dev Board">Del</button>
+                </td>
+              </tr>
+              <tr data-sku="RC-MCU-ARDU4">
+                <td>
+                  <div class="prod">
+                    <div class="ph">⬡</div>
+                    <div class="meta"><strong>Arduino UNO R4 WiFi</strong><span>Microcontrollers</span></div>
+                  </div>
+                </td>
+                <td class="mono">RC-MCU-ARDU4</td>
+                <td class="mono">₹2,360</td>
+                <td class="mono">58</td>
+                <td><span class="pill ok">ACTIVE</span></td>
+                <td>
+                  <button type="button" class="btn sm" data-edit="Arduino UNO R4 WiFi">Edit</button>
+                  <button type="button" class="btn sm danger" data-del="Arduino UNO R4 WiFi">Del</button>
+                </td>
+              </tr>
+              <tr data-sku="RC-ACT-DS3225">
+                <td>
+                  <div class="prod">
+                    <div class="ph">⚙</div>
+                    <div class="meta"><strong>High-Torque 25kg Servo</strong><span>Actuators</span></div>
+                  </div>
+                </td>
+                <td class="mono">RC-ACT-DS3225</td>
+                <td class="mono">₹939</td>
+                <td class="mono">21</td>
+                <td><span class="pill warn">LOW STOCK</span></td>
+                <td>
+                  <button type="button" class="btn sm" data-edit="High-Torque 25kg Servo">Edit</button>
+                  <button type="button" class="btn sm danger" data-del="High-Torque 25kg Servo">Del</button>
+                </td>
+              </tr>
+              <tr data-sku="RC-DSP-LCD162">
+                <td>
+                  <div class="prod">
+                    <div class="ph">▭</div>
+                    <div class="meta"><strong>I2C 16×2 Backlit LCD</strong><span>Power &amp; Displays</span></div>
+                  </div>
+                </td>
+                <td class="mono">RC-DSP-LCD162</td>
+                <td class="mono">₹199</td>
+                <td class="mono">17</td>
+                <td><span class="pill warn">LOW STOCK</span></td>
+                <td>
+                  <button type="button" class="btn sm" data-edit="I2C 16×2 Backlit LCD">Edit</button>
+                  <button type="button" class="btn sm danger" data-del="I2C 16×2 Backlit LCD">Del</button>
+                </td>
+              </tr>
+              <tr data-sku="RC-SNS-IRDUO">
+                <td>
+                  <div class="prod">
+                    <div class="ph">◉</div>
+                    <div class="meta"><strong>IR Obstacle Sensor Pair</strong><span>Sensors</span></div>
+                  </div>
+                </td>
+                <td class="mono">RC-SNS-IRDUO</td>
+                <td class="mono">₹129</td>
+                <td class="mono">2</td>
+                <td><span class="pill bad">OUT OF STOCK RISK</span></td>
+                <td>
+                  <button type="button" class="btn sm" data-edit="IR Obstacle Sensor Pair">Edit</button>
+                  <button type="button" class="btn sm danger" data-del="IR Obstacle Sensor Pair">Del</button>
+                </td>
+              </tr>
+              <tr data-sku="RC-SNS-PIEZO">
+                <td>
+                  <div class="prod">
+                    <div class="ph">♪</div>
+                    <div class="meta"><strong>Piezo Buzzer Module</strong><span>Sensors</span></div>
+                  </div>
+                </td>
+                <td class="mono">RC-SNS-PIEZO</td>
+                <td class="mono">₹59</td>
+                <td class="mono">4</td>
+                <td><span class="pill bad">OUT OF STOCK RISK</span></td>
+                <td>
+                  <button type="button" class="btn sm" data-edit="Piezo Buzzer Module">Edit</button>
+                  <button type="button" class="btn sm danger" data-del="Piezo Buzzer Module">Del</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORDERS ===== -->
+    <section class="content" id="tab-orders">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>All <span>Orders</span></h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn sm" data-filter="all">All</button>
+            <button type="button" class="btn sm" data-filter="PROCESSING">Processing</button>
+            <button type="button" class="btn sm" data-filter="PACKING">Packing</button>
+            <button type="button" class="btn sm" data-filter="SHIPPED">Shipped</button>
+            <button type="button" class="btn sm" data-filter="DELIVERED">Delivered</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Date</th><th>Customer</th><th>City</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="orders-body">
+              <tr data-status="PACKING">
+                <td class="mono">#RC-2026-88412</td>
+                <td class="mono">17 Dec</td>
+                <td>IIT Bombay Robotics Lab</td>
+                <td>Mumbai</td>
+                <td class="mono">3</td>
+                <td class="mono">₹1,409</td>
+                <td><span class="pill ok">UPI PAID</span></td>
+                <td><span class="pill info">PACKING</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88412">Mark Ship</button></td>
+              </tr>
+              <tr data-status="PROCESSING">
+                <td class="mono">#RC-2026-88411</td>
+                <td class="mono">17 Dec</td>
+                <td>Priya Mehta</td>
+                <td>Pune</td>
+                <td class="mono">1</td>
+                <td class="mono">₹271</td>
+                <td><span class="pill ok">CARD PAID</span></td>
+                <td><span class="pill warn">PROCESSING</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88411">Mark Ship</button></td>
+              </tr>
+              <tr data-status="PROCESSING">
+                <td class="mono">#RC-2026-88410</td>
+                <td class="mono">16 Dec</td>
+                <td>AutoBots Chennai</td>
+                <td>Chennai</td>
+                <td class="mono">12</td>
+                <td class="mono">₹11,268</td>
+                <td><span class="pill ok">NEFT PAID</span></td>
+                <td><span class="pill warn">PROCESSING</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88410">Mark Ship</button></td>
+              </tr>
+              <tr data-status="SHIPPED">
+                <td class="mono">#RC-2026-88409</td>
+                <td class="mono">16 Dec</td>
+                <td>Dr. K. Nair</td>
+                <td>Kochi</td>
+                <td class="mono">2</td>
+                <td class="mono">₹1,138</td>
+                <td><span class="pill ok">UPI PAID</span></td>
+                <td><span class="pill info">SHIPPED</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88409">Track</button></td>
+              </tr>
+              <tr data-status="DELIVERED">
+                <td class="mono">#RC-2026-88408</td>
+                <td class="mono">15 Dec</td>
+                <td>Space Lab Delhi</td>
+                <td>Delhi</td>
+                <td class="mono">5</td>
+                <td class="mono">₹4,815</td>
+                <td><span class="pill ok">CARD PAID</span></td>
+                <td><span class="pill ok">DELIVERED</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88408">View</button></td>
+              </tr>
+              <tr data-status="DELIVERED">
+                <td class="mono">#RC-2026-88407</td>
+                <td class="mono">15 Dec</td>
+                <td>Rahul Verma</td>
+                <td>Hyderabad</td>
+                <td class="mono">1</td>
+                <td class="mono">₹939</td>
+                <td><span class="pill ok">UPI PAID</span></td>
+                <td><span class="pill ok">DELIVERED</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88407">View</button></td>
+              </tr>
+              <tr data-status="SHIPPED">
+                <td class="mono">#RC-2026-88406</td>
+                <td class="mono">14 Dec</td>
+                <td>MakerSpace Bengaluru</td>
+                <td>Bengaluru</td>
+                <td class="mono">8</td>
+                <td class="mono">₹6,542</td>
+                <td><span class="pill ok">NEFT PAID</span></td>
+                <td><span class="pill info">SHIPPED</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88406">Track</button></td>
+              </tr>
+              <tr data-status="PROCESSING">
+                <td class="mono">#RC-2026-88405</td>
+                <td class="mono">14 Dec</td>
+                <td>Ananya Sharma</td>
+                <td>Jaipur</td>
+                <td class="mono">4</td>
+                <td class="mono">₹2,187</td>
+                <td><span class="pill warn">COD</span></td>
+                <td><span class="pill warn">PROCESSING</span></td>
+                <td><button type="button" class="btn sm" data-ship="RC-2026-88405">Mark Ship</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-note" id="orders-empty" hidden>No orders match this filter.</p>
+      </div>
+    </section>
+
+    <!-- ===== INVENTORY ===== -->
+    <section class="content" id="tab-inventory">
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Total Units</div>
+          <div class="value cyan">244</div>
+          <div class="delta">Across 6 active SKUs</div>
+        </div>
+        <div class="stat">
+          <div class="label">Low Stock</div>
+          <div class="value amber">3</div>
+          <div class="delta down">Reorder suggested</div>
+        </div>
+        <div class="stat">
+          <div class="label">Stock Value</div>
+          <div class="value green">₹1.12L</div>
+          <div class="delta">At cost price</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Inventory <span>Levels</span></h2>
+          <button type="button" class="btn" id="btn-export-inv">Export CSV</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>SKU</th><th>Product</th><th>In Stock</th><th>Reserved</th><th>Available</th><th>Reorder Pt</th><th>Health</th><th></th></tr>
+            </thead>
+            <tbody id="inventory-body">
+              <tr>
+                <td class="mono">RC-MCU-ESP32W</td>
+                <td>ESP32-WROOM-32 Dev Board</td>
+                <td class="mono">142</td>
+                <td class="mono">8</td>
+                <td class="mono">134</td>
+                <td class="mono">40</td>
+                <td><span class="pill ok">HEALTHY</span></td>
+                <td><button type="button" class="btn sm" data-restock="RC-MCU-ESP32W">Restock</button></td>
+              </tr>
+              <tr>
+                <td class="mono">RC-MCU-ARDU4</td>
+                <td>Arduino UNO R4 WiFi</td>
+                <td class="mono">58</td>
+                <td class="mono">3</td>
+                <td class="mono">55</td>
+                <td class="mono">25</td>
+                <td><span class="pill ok">HEALTHY</span></td>
+                <td><button type="button" class="btn sm" data-restock="RC-MCU-ARDU4">Restock</button></td>
+              </tr>
+              <tr>
+                <td class="mono">RC-ACT-DS3225</td>
+                <td>High-Torque 25kg Servo</td>
+                <td class="mono">21</td>
+                <td class="mono">6</td>
+                <td class="mono">15</td>
+                <td class="mono">30</td>
+                <td><span class="pill warn">LOW</span></td>
+                <td><button type="button" class="btn sm primary" data-restock="RC-ACT-DS3225">Restock</button></td>
+              </tr>
+              <tr>
+                <td class="mono">RC-DSP-LCD162</td>
+                <td>I2C 16×2 Backlit LCD</td>
+                <td class="mono">17</td>
+                <td class="mono">2</td>
+                <td class="mono">15</td>
+                <td class="mono">25</td>
+                <td><span class="pill warn">LOW</span></td>
+                <td><button type="button" class="btn sm primary" data-restock="RC-DSP-LCD162">Restock</button></td>
+              </tr>
+              <tr>
+                <td class="mono">RC-SNS-PIEZO</td>
+                <td>Piezo Buzzer Module</td>
+                <td class="mono">4</td>
+                <td class="mono">1</td>
+                <td class="mono">3</td>
+                <td class="mono">20</td>
+                <td><span class="pill bad">CRITICAL</span></td>
+                <td><button type="button" class="btn sm primary" data-restock="RC-SNS-PIEZO">Restock</button></td>
+              </tr>
+              <tr>
+                <td class="mono">RC-SNS-IRDUO</td>
+                <td>IR Obstacle Sensor Pair</td>
+                <td class="mono">2</td>
+                <td class="mono">0</td>
+                <td class="mono">2</td>
+                <td class="mono">20</td>
+                <td><span class="pill bad">CRITICAL</span></td>
+                <td><button type="button" class="btn sm primary" data-restock="RC-SNS-IRDUO">Restock</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN GALLERY (moved from customer-facing index) ===== -->
+    <section class="content" id="tab-screens">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Stitch <span>Screen Gallery</span> — Admin only</h2>
+          <span class="pill warn">NOT LINKED FROM STOREFRONT</span>
+        </div>
+        <p class="empty-note" style="margin-bottom:16px">
+          Internal navigation for QA and review. Customers land directly on the
+          <a href="../robocore-storefront/RobocoreStorefront.html" style="color:var(--primary)">storefront</a>
+          — this gallery is not exposed in the public site chrome.
+        </p>
+
+        <div class="section-label">// Desktop Screens</div>
+        <div class="screens-grid">
+          <a class="screen-card" href="../robocore-storefront/RobocoreStorefront.html">
+            <div class="num">SCREEN 01</div>
+            <h3>ROBOCORE Storefront</h3>
+            <p>Home page with hero, category nav, live search, and featured component grid with quick-add cart.</p>
+            <span class="tag">1440px · desktop</span>
+          </a>
+          <a class="screen-card" href="../esp32-product-detail/Esp32ProductDetail.html">
+            <div class="num">SCREEN 02</div>
+            <h3>ESP32-WROOM-32 Detail</h3>
+            <p>Product detail with photo gallery, description + 3D orbit viewer, specs/pinout tabs, and add-to-cart.</p>
+            <span class="tag">1440px · desktop</span>
+          </a>
+          <a class="screen-card" href="../cart-checkout-drawer/CartCheckoutDrawer.html">
+            <div class="num">SCREEN 03</div>
+            <h3>Shopping Cart &amp; Checkout Drawer</h3>
+            <p>Slide-over cart with editable line items, payment methods, and glowing Place Order CTA.</p>
+            <span class="tag">1440px · desktop</span>
+          </a>
+          <a class="screen-card" href="../order-confirmation/OrderConfirmation.html">
+            <div class="num">SCREEN 04</div>
+            <h3>Order Confirmation &amp; Tracking</h3>
+            <p>Order success state with tracking timeline, delivery estimate, and continue-shopping links.</p>
+            <span class="tag">1440px · desktop</span>
+          </a>
+        </div>
+
+        <div class="section-label" style="margin-top:28px">// Mobile Screens</div>
+        <div class="screens-grid">
+          <a class="screen-card" href="../robocore-storefront-mobile/RobocoreStorefrontMobile.html">
+            <div class="num">SCREEN 05</div>
+            <h3>ROBOCORE Storefront (Mobile)</h3>
+            <p>Compact mobile home with search, featured parts list, and quick-add actions.</p>
+            <span class="tag mob">390px · mobile</span>
+          </a>
+          <a class="screen-card" href="../cart-checkout-mobile/CartCheckoutMobile.html">
+            <div class="num">SCREEN 06</div>
+            <h3>Cart &amp; Checkout (Mobile)</h3>
+            <p>Mobile cart with sticky bottom checkout bar and payment selection.</p>
+            <span class="tag mob">390px · mobile</span>
+          </a>
+          <a class="screen-card" href="../esp32-product-detail-mobile/Esp32ProductDetailMobile.html">
+            <div class="num">SCREEN 07</div>
+            <h3>ESP32-WROOM-32 Detail (Mobile)</h3>
+            <p>Mobile PDP with photo gallery, spec tabs, and sticky add-to-cart footer.</p>
+            <span class="tag mob">390px · mobile</span>
+          </a>
+        </div>
+
+        <div class="section-label" style="margin-top:28px">// System</div>
+        <div class="screens-grid">
+          <a class="screen-card" href="AdminDashboard.html">
+            <div class="num">ADMIN</div>
+            <h3>Admin Dashboard</h3>
+            <p>You are here — overview, products, orders, inventory.</p>
+            <span class="tag">internal</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK LINKS ===== -->
+    <section class="content" id="tab-links">
+      <div class="panel">
+        <div class="panel-head"><h2>Quick <span>Links</span></h2></div>
+        <div class="screens-grid">
+          <a class="screen-card" href="../robocore-storefront/RobocoreStorefront.html">
+            <div class="num">CUSTOMER</div>
+            <h3>Open Storefront</h3>
+            <p>Desktop purchase experience (what customers see).</p>
+            <span class="tag">public</span>
+          </a>
+          <a class="screen-card" href="../robocore-storefront-mobile/RobocoreStorefrontMobile.html">
+            <div class="num">CUSTOMER</div>
+            <h3>Open Storefront (Mobile)</h3>
+            <p>Mobile purchase experience.</p>
+            <span class="tag mob">public</span>
+          </a>
+          <a class="screen-card" href="../index.html">
+            <div class="num">ROOT</div>
+            <h3>Site Root (redirects)</h3>
+            <p>index.html now sends customers straight to the storefront.</p>
+            <span class="tag">entry</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Add / Edit product modal -->
+<div class="modal-back" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 id="modal-title">Add Product</h3>
+    <p id="modal-sub">Create a new catalog SKU.</p>
+    <label for="f-name">Product name</label>
+    <input id="f-name" type="text" placeholder="e.g. VL53L0X ToF Sensor">
+    <label for="f-sku">SKU</label>
+    <input id="f-sku" type="text" placeholder="RC-SNS-VL53">
+    <label for="f-price">Price (₹)</label>
+    <input id="f-price" type="number" min="0" placeholder="299">
+    <label for="f-stock">Opening stock</label>
+    <input id="f-stock" type="number" min="0" placeholder="50">
+    <div class="modal-actions">
+      <button type="button" class="btn" id="modal-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var titles = {
+    overview: 'Admin <span>Overview</span>',
+    products: 'Catalog <span>Products</span>',
+    orders: 'Fulfilment <span>Orders</span>',
+    inventory: 'Warehouse <span>Inventory</span>',
+    screens: 'Internal <span>Screen Gallery</span>',
+    links: 'Admin <span>Quick Links</span>'
+  };
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function showTab(name) {
+    document.querySelectorAll('.content').forEach(function (s) { s.classList.remove('active'); });
+    document.querySelectorAll('.nav button').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    var sec = document.getElementById('tab-' + name);
+    if (sec) sec.classList.add('active');
+    document.getElementById('page-title').innerHTML = titles[name] || name;
+    if (history.replaceState) history.replaceState(null, '', '#' + name);
+  }
+
+  document.querySelectorAll('.nav button[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.dataset.tab); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.dataset.goto); });
+  });
+
+  // deep-link #orders etc.
+  var hash = (location.hash || '').replace('#', '');
+  if (titles[hash]) showTab(hash);
+
+  // Orders filter
+  document.querySelectorAll('[data-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.filter;
+      var rows = document.querySelectorAll('#orders-body tr');
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var ok = f === 'all' || tr.dataset.status === f;
+        tr.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      document.getElementById('orders-empty').hidden = shown > 0;
+      toast(f === 'all' ? 'Showing all orders' : 'Filtered: ' + f);
+    });
+  });
+
+  // Mark shipped
+  document.querySelectorAll('[data-ship]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.dataset.ship;
+      var row = btn.closest('tr');
+      var pill = row.querySelector('td:nth-last-child(2) .pill');
+      if (pill && pill.textContent.trim() === 'PROCESSING') {
+        pill.textContent = 'PACKING';
+        pill.className = 'pill info';
+        row.dataset.status = 'PACKING';
+        toast('#' + id + ' → packing');
+      } else if (pill && pill.textContent.trim() === 'PACKING') {
+        pill.textContent = 'SHIPPED';
+        pill.className = 'pill info';
+        row.dataset.status = 'SHIPPED';
+        btn.textContent = 'Track';
+        toast('#' + id + ' marked shipped');
+      } else {
+        toast('#' + id + ' opened');
+      }
+    });
+  });
+
+  // Product modal
+  var modal = document.getElementById('product-modal');
+  var modalTitle = document.getElementById('modal-title');
+  var modalSub = document.getElementById('modal-sub');
+  var editingRow = null;
+
+  function openModal(edit) {
+    editingRow = edit ? edit.row : null;
+    if (edit) {
+      modalTitle.textContent = 'Edit Product';
+      modalSub.textContent = 'Update catalog details.';
+      document.getElementById('f-name').value = edit.name;
+      document.getElementById('f-sku').value = edit.sku;
+      document.getElementById('f-price').value = edit.price;
+      document.getElementById('f-stock').value = edit.stock;
+    } else {
+      modalTitle.textContent = 'Add Product';
+      modalSub.textContent = 'Create a new catalog SKU.';
+      ['f-name', 'f-sku', 'f-price', 'f-stock'].forEach(function (id) { document.getElementById(id).value = ''; });
+    }
+    modal.classList.add('open');
+    document.getElementById('f-name').focus();
+  }
+  function closeModal() { modal.classList.remove('open'); editingRow = null; }
+
+  document.getElementById('btn-add-product').addEventListener('click', function () { openModal(null); });
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+  document.querySelectorAll('[data-edit]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('tr');
+      var cells = row.querySelectorAll('td');
+      openModal({
+        row: row,
+        name: btn.dataset.edit,
+        sku: cells[1].textContent.trim(),
+        price: cells[2].textContent.replace(/[₹,]/g, ''),
+        stock: cells[3].textContent.trim()
+      });
+    });
+  });
+
+  document.getElementById('modal-save').addEventListener('click', function () {
+    var name = document.getElementById('f-name').value.trim();
+    var sku = document.getElementById('f-sku').value.trim();
+    var price = document.getElementById('f-price').value;
+    var stock = document.getElementById('f-stock').value;
+    if (!name || !sku) { toast('Name and SKU required'); return; }
+
+    if (editingRow) {
+      var cells = editingRow.querySelectorAll('td');
+      cells[0].querySelector('.meta strong').textContent = name;
+      cells[1].textContent = sku;
+      cells[2].textContent = '₹' + Number(price || 0).toLocaleString('en-IN');
+      cells[3].textContent = stock || '0';
+      toast('Updated ' + name);
+    } else {
+      var tbody = document.getElementById('products-body');
+      var tr = document.createElement('tr');
+      tr.dataset.sku = sku;
+      var stockN = Number(stock || 0);
+      var status = stockN === 0 ? '<span class="pill bad">OUT OF STOCK</span>'
+        : stockN < 25 ? '<span class="pill warn">LOW STOCK</span>'
+        : '<span class="pill ok">ACTIVE</span>';
+      tr.innerHTML =
+        '<td><div class="prod"><div class="ph">＋</div><div class="meta"><strong></strong><span>New</span></div></div></td>' +
+        '<td class="mono"></td><td class="mono">₹' + Number(price || 0).toLocaleString('en-IN') + '</td>' +
+        '<td class="mono"></td><td>' + status + '</td>' +
+        '<td><button type="button" class="btn sm" data-edit>Edit</button> <button type="button" class="btn sm danger" data-del>Del</button></td>';
+      tr.querySelector('.meta strong').textContent = name;
+      tr.querySelectorAll('td')[1].textContent = sku;
+      tr.querySelectorAll('td')[3].textContent = stock || '0';
+      tr.querySelector('[data-edit]').addEventListener('click', function () {
+        openModal({ row: tr, name: name, sku: sku, price: price, stock: stock });
+      });
+      tr.querySelector('[data-del]').addEventListener('click', function () {
+        tr.remove(); toast('Removed ' + name);
+      });
+      tbody.prepend(tr);
+      toast('Added ' + name);
+    }
+    closeModal();
+  });
+
+  document.querySelectorAll('[data-del]').forEach(function (btn) {
+    if (btn.closest('#products-body')) {
+      btn.addEventListener('click', function () {
+        var name = btn.dataset.del;
+        if (confirm('Delete "' + name + '" from catalog?')) {
+          btn.closest('tr').remove();
+          toast('Deleted ' + name);
+        }
+      });
+    }
+  });
+
+  document.querySelectorAll('[data-restock]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sku = btn.dataset.restock;
+      var row = btn.closest('tr');
+      var cell = row.querySelectorAll('td')[1];
+      var cur = parseInt(cell.textContent, 10) || 0;
+      var next = cur + 50;
+      cell.textContent = next;
+      row.querySelectorAll('td')[5].textContent = next;
+      var avail = row.querySelectorAll('td')[4];
+      var reserved = parseInt(row.querySelectorAll('td')[3].textContent, 10) || 0;
+      if (avail) avail.textContent = Math.max(0, next - reserved);
+      var health = row.querySelectorAll('td')[6].querySelector('.pill');
+      if (health) {
+        if (next >= 40) { health.textContent = 'HEALTHY'; health.className = 'pill ok'; }
+        else if (next >= 15) { health.textContent = 'LOW'; health.className = 'pill warn'; }
+        else { health.textContent = 'CRITICAL'; health.className = 'pill bad'; }
+      }
+      toast('Restocked ' + sku + ' +50 units');
+    });
+  });
+
+  document.getElementById('btn-export-inv').addEventListener('click', function () {
+    var rows = [['SKU', 'Product', 'InStock', 'Reserved', 'Available', 'ReorderPoint']];
+    document.querySelectorAll('#inventory-body tr').forEach(function (tr) {
+      var t = Array.prototype.map.call(tr.querySelectorAll('td'), function (td) {
+        return '"' + td.textContent.trim().replace(/"/g, '""') + '"';
+      });
+      rows.push(t.slice(0, 6));
+    });
+    var csv = rows.map(function (r) { return r.join(','); }).join('\n');
+    var blob = new Blob([csv], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'robocore-inventory.csv';
+    a.click();
+    toast('Inventory CSV downloaded');
+  });
+
+  // Global search → orders tab filter feel
+  document.getElementById('admin-search').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var q = this.value.trim().toLowerCase();
+    if (!q) return;
+    showTab('orders');
+    var shown = 0;
+    document.querySelectorAll('#orders-body tr').forEach(function (tr) {
+      var ok = tr.textContent.toLowerCase().indexOf(q) >= 0;
+      tr.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    document.getElementById('orders-empty').hidden = shown > 0;
+    toast(shown + ' order(s) match "' + q + '"');
+  });
+})();
+</script>
+</body>
+</html>

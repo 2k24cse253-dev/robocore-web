@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart &amp; Checkout Drawer — ROBOCORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] relative flex bg-surface cyber-grid-bg overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background Storefront Preview (Dimmed behind Drawer) -->
+    <div aria-hidden="true" class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
+      <header class="w-full bg-surface/80 border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-primary-container border border-primary/50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">precision_manufacturing</span>
+            </div>
+            <span class="font-display text-title-lg tracking-wider text-on-surface">ROBOCORE</span>
+          </div>
+          <div class="h-10 w-80 rounded bg-surface-container border border-outline"></div>
+          <div class="h-10 w-24 rounded bg-surface-container border border-outline"></div>
+        </div>
+      </header>
+
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center w-full">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-mono text-label-md text-primary">INDUSTRIAL GRADE • REV 4.2 HARDWARE</span>
+          <p class="font-display text-display-xl text-on-surface">BUILD THE NEXT MACHINE</p>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose">Precision-grade microcontrollers, solid-state LiDAR, and brushless actuators engineered for autonomous robotics.</p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-md bg-surface-container/65 border border-outline p-gutter-lg flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnBrRzF40lrodP3oGSfMwOUKfOiIU7gTFdZTdM0h-KTL1icltks7hOYoB43jEc1ACQ33FeAn3DDRAno0NUGDHFY3258teVDeXgnAuNe5HaVTKyyDrfmXXXpnyifHJO28-WvZqXfW6VpgVQvNWGq7-HKb5J-aotrpF56dP-CT9EcT9sVgv2bsyK0gJgQdBQ653ueamjBsR2X41F3n7Qcw_0tz5hFdGewVFVzWiN04hp1_Vu1P4ZcOE0iUQ" alt class="w-full max-h-[320px] object-contain">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark Backdrop Scrim -->
+    <div aria-hidden="true" class="fixed inset-0 z-40 bg-surface/65 backdrop-blur-sm"></div>
+
+    <!-- SHOPPING CART & CHECKOUT DRAWER -->
+    <aside aria-label="Shopping Cart and Checkout" class="relative z-50 ml-auto w-full max-w-[500px] min-h-[1024px] bg-surface-container/95 backdrop-blur-xl border-l border-outline shadow-[inset_1px_0_0_rgba(255,255,255,0.08),-24px_0_64px_rgba(0,0,0,0.85)] p-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Top Section: Header & Line Items -->
+      <div class="flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">shopping_cart</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hardware Cart</h1>
+            <span id="drawer-item-count" class="min-w-[20px] px-1.5 h-5 inline-flex items-center justify-center rounded-full bg-primary text-on-primary font-mono text-label-md tabular-nums">0</span>
+          </div>
+          <a href="../robocore-storefront/RobocoreStorefront.html" aria-label="Close cart and return to storefront" class="w-9 h-9 rounded bg-surface-container-high border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </a>
+        </header>
+
+        <!-- Cart Items -->
+        <ul id="drawer-cart-list" class="flex flex-col gap-gutter-md">
+          <li class="p-4 rounded bg-surface-container-low border border-outline-variant text-center">
+            <p class="font-title text-title-md text-on-surface">Your cart is empty</p>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">Only components you choose will appear here.</p>
+            <a href="../robocore-storefront/RobocoreStorefront.html" class="inline-block mt-3 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Browse components</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom Section: Express Checkout Details & Order Action -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+
+        <!-- Shipping Destination -->
+        <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">local_shipping</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">IIT Bombay Robotics Lab, Powai, Mumbai 400076</span>
+              <span class="font-mono text-label-md text-success">ESD-Safe Same-Day Dispatch Available</span>
+            </div>
+          </div>
+          <button type="button" class="font-mono text-label-md text-primary hover:underline shrink-0">Edit</button>
+        </div>
+
+        <!-- Optional GSTIN Input -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="gstin-input" class="font-mono text-label-md text-on-surface-variant">GSTIN FOR TAX INVOICE (OPTIONAL)</label>
+          <input id="gstin-input" type="text" placeholder="27AABCU9603R1ZM" class="w-full bg-surface-container-low border border-outline rounded px-3 py-2 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0">
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-md text-on-surface-variant">PAYMENT METHOD</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" data-pay-btn aria-pressed="true" class="py-2 px-2 rounded bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-md transition-colors">UPI / QR</button>
+            <button type="button" data-pay-btn aria-pressed="false" class="py-2 px-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md hover:text-primary transition-colors">Card</button>
+            <button type="button" data-pay-btn aria-pressed="false" class="py-2 px-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md hover:text-primary transition-colors">NetBanking</button>
+          </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>Subtotal (incl. 18% GST)</span>
+            <span id="checkout-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">₹0</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>ESD-Safe Express Shipping</span>
+            <span class="font-mono text-label-md text-success">FREE</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-label text-label-lg text-on-surface">Total Payable</span>
+            <span id="checkout-total" class="font-mono text-mono-lg text-primary tabular-nums">₹0</span>
+          </div>
+        </div>
+
+        <!-- Primary Glowing Checkout CTA -->
+        <button id="place-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-12 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-[0_0_24px_rgba(0,240,255,0.35)] hover:brightness-110 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+          <span id="place-order-label" data-design-text-token="label-lg">Place Order</span>
+        </button>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const list = document.getElementById('drawer-cart-list');
+      const countBadge = document.getElementById('drawer-item-count');
+      const subtotalEl = document.getElementById('checkout-subtotal');
+      const totalEl = document.getElementById('checkout-total');
+      const orderLabel = document.getElementById('place-order-label');
+      const placeOrderBtn = document.getElementById('place-order-btn');
+
+      function recalc() {
+        if (!window.RCart) return;
+        const total = RCart.subtotal();
+        const count = RCart.count();
+        if (countBadge) countBadge.textContent = String(count);
+        if (subtotalEl) subtotalEl.textContent = RCart.fmt(total);
+        if (totalEl) totalEl.textContent = RCart.fmt(total);
+        if (orderLabel) orderLabel.textContent = count ? `Place Order • ${RCart.fmt(total)}` : 'Cart is empty';
+        if (placeOrderBtn) placeOrderBtn.disabled = count === 0;
+      }
+
+      function refresh() {
+        if (!window.RCart) return;
+        RCart.renderList(list, 'full');
+        recalc();
+      }
+
+      refresh();
+      document.addEventListener('rcart:change', refresh);
+      if (window.RCart) RCart.bindQtyRemove(list, refresh);
+
+      document.querySelectorAll('[data-pay-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-pay-btn]').forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'py-2 px-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md hover:text-primary transition-colors';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'py-2 px-2 rounded bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-md transition-colors';
+        });
+      });
+
+      if (placeOrderBtn && orderLabel) {
+        placeOrderBtn.addEventListener('click', () => {
+          if (window.RCart && RCart.count() === 0) return;
+          orderLabel.textContent = 'Order Confirmed ✓';
+        });
+      }
+    })();
+  </script>
+
+
+<!-- SITE-NAV-INJECTED -->
+<script>
+(function(){
+  var b=document.getElementById('place-order-btn');
+  if(b)b.addEventListener('click',function(){
+    if(window.RCart){
+      if(RCart.count()===0)return;
+      RCart.snapshotOrder();
+      RCart.clear();
+    }
+    setTimeout(function(){location.href='../order-confirmation/OrderConfirmation.html';},700);
+  });
+})();
+</script>
+<!-- ROBO3D-LOADED -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/robocore-cart.js"></script>
+<script src="../assets/robocore3d.js"></script>
+</body></html>
